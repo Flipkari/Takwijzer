@@ -4,6 +4,7 @@ const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
+    "./lib/**/*.{ts,tsx}",
     "./data/**/*.{ts,tsx}",
   ],
   theme: {
@@ -24,29 +25,44 @@ const config: Config = {
           light: "#9DBBA0",
           dark: "#5E8062",
         },
+        gold: {
+          DEFAULT: "#C8913A",
+          light: "#E0B061",
+          dark: "#A6742A",
+        },
+        // Aliased to gold for backwards-compat with earlier components.
         amber: {
           DEFAULT: "#C8913A",
           light: "#E0B061",
           dark: "#A6742A",
         },
+        charcoal: "#2D2D2D",
       },
       fontFamily: {
-        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        playfair: ["var(--font-playfair)", "Georgia", "serif"],
+        inter: ["var(--font-inter)", "system-ui", "sans-serif"],
+        // Kept so older components referencing these tokens still resolve.
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
         serif: ["var(--font-playfair)", "Georgia", "serif"],
       },
       boxShadow: {
         soft: "0 10px 40px -15px rgba(26, 46, 26, 0.25)",
         "soft-lg": "0 30px 80px -25px rgba(26, 46, 26, 0.35)",
         leaf: "0 6px 20px -8px rgba(122, 158, 126, 0.5)",
+        gold: "0 18px 50px -18px rgba(200, 145, 58, 0.55)",
       },
       keyframes: {
-        sway: {
-          "0%, 100%": { transform: "rotate(-1.5deg)" },
-          "50%": { transform: "rotate(1.5deg)" },
+        breathe: {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(1.04)" },
         },
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        float: {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-20px) rotate(5deg)" },
+        },
+        leaf: {
+          "0%, 100%": { transform: "translateY(0) rotate(-6deg)" },
+          "50%": { transform: "translateY(-24px) rotate(6deg)" },
         },
         "grain-shift": {
           "0%, 100%": { transform: "translate(0, 0)" },
@@ -56,42 +72,17 @@ const config: Config = {
           "70%": { transform: "translate(6%, 3%)" },
           "90%": { transform: "translate(-3%, 5%)" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0) translateX(0)" },
-          "50%": { transform: "translateY(-12px) translateX(4px)" },
-        },
-        "float-slow": {
-          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
-          "50%": { transform: "translateY(-18px) rotate(3deg)" },
-        },
-        blob: {
-          "0%, 100%": { borderRadius: "42% 58% 56% 44% / 48% 42% 58% 52%" },
-          "33%": { borderRadius: "62% 38% 40% 60% / 56% 58% 42% 44%" },
-          "66%": { borderRadius: "40% 60% 62% 38% / 42% 52% 48% 58%" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-        shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
-        "spin-slow": {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
+        sway: {
+          "0%, 100%": { transform: "rotate(-1.5deg)" },
+          "50%": { transform: "rotate(1.5deg)" },
         },
       },
       animation: {
-        sway: "sway 6s ease-in-out infinite",
-        "fade-up": "fade-up 0.8s ease-out forwards",
+        breathe: "breathe 2.5s ease-in-out infinite",
+        float: "float 8s ease-in-out infinite",
+        leaf: "leaf 10s ease-in-out infinite",
         grain: "grain-shift 8s steps(10) infinite",
-        float: "float 6s ease-in-out infinite",
-        "float-slow": "float-slow 9s ease-in-out infinite",
-        blob: "blob 14s ease-in-out infinite",
-        marquee: "marquee 32s linear infinite",
-        shimmer: "shimmer 2.5s linear infinite",
-        "spin-slow": "spin-slow 22s linear infinite",
+        sway: "sway 6s ease-in-out infinite",
       },
       transitionTimingFunction: {
         organic: "cubic-bezier(0.22, 1, 0.36, 1)",

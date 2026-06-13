@@ -94,6 +94,13 @@
     text-wrap: balance;
   }
 
+  /* Zachte kleur-/glow-overgang voor de takken in de SVG-boom */
+  .tree-branch,
+  .tree-leaf {
+    transition: stroke 0.45s ease, fill 0.45s ease, filter 0.45s ease,
+      stroke-width 0.3s ease;
+  }
+
   .text-pretty {
     text-wrap: pretty;
   }
