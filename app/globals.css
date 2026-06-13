@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest: #1a2e1a;
+  --cream: #f5f2eb;
+  --sage: #7a9e7e;
+  --amber: #c8913a;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream text-forest font-sans;
+    font-weight: 500;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans font-bold tracking-tight;
+  }
+
+  ::selection {
+    background-color: var(--amber);
+    color: var(--cream);
+  }
+
+  /* Verberg de standaard cursor op desktop; eigen cursor neemt het over */
+  @media (hover: hover) and (pointer: fine) {
+    .custom-cursor-active,
+    .custom-cursor-active * {
+      cursor: none;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+  }
+
+  .display-serif {
+    @apply font-serif font-medium;
+  }
+
+  /* Zachte focus-ring voor toetsenbordnavigatie */
+  .focus-ring {
+    @apply outline-none ring-amber/60 ring-offset-2 ring-offset-cream focus-visible:ring-2;
+  }
+
+  /* Editorial leeslayout voor gidsen */
+  .prose-takwijzer {
+    @apply text-lg leading-relaxed text-forest/80;
+  }
+  .prose-takwijzer > * + * {
+    @apply mt-6;
+  }
+  .prose-takwijzer h2 {
+    @apply mt-12 text-2xl font-bold text-forest md:text-3xl;
+  }
+  .prose-takwijzer h3 {
+    @apply mt-10 text-xl font-bold text-forest;
+  }
+  .prose-takwijzer strong {
+    @apply font-semibold text-forest;
+  }
+  .prose-takwijzer ol {
+    @apply flex list-none flex-col gap-4;
+    counter-reset: li;
+  }
+  .prose-takwijzer ol > li {
+    @apply relative pl-11;
+    counter-increment: li;
+  }
+  .prose-takwijzer ol > li::before {
+    content: counter(li);
+    @apply absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-amber/20 text-sm font-bold text-amber-dark;
+  }
+  .prose-takwijzer blockquote {
+    @apply my-8 rounded-2xl border-l-4 border-amber bg-cream-dark/50 px-6 py-5 text-forest/80 not-italic;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Zachte korrel/ruis-overlay achtergrondtextuur */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Reduced motion: schakel niet-essentiële animaties uit */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
