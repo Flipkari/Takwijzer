@@ -19,12 +19,16 @@ export default function HeroDesktop() {
             fill
             priority
             quality={95}
-            sizes="100vw"
+            sizes="(min-width: 1366px) 160vw, (min-width: 1024px) 170vw, 100vw"
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
               objectPosition: "right center",
+              opacity: 1,
+              filter: "none",
+              transform: "none",
+              backdropFilter: "none",
             }}
           />
           <div
