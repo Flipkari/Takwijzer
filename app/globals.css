@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts komen via next/font in layout.jsx (sneller dan een externe
+   import). Deze klassen koppelen ze aan de vaste Takwijzer-namen. */
+.font-display { font-family: var(--font-display), serif; }
+.font-body { font-family: var(--font-body), sans-serif; }
+
+html { scroll-behavior: smooth; }
+body { background-color: #F5F2EB; }
+
+/* --- Kunstwerk-verschijning: lagen en blaadjes faden één keer zacht in --- */
+@keyframes kunst-fade { from { opacity: 0; } to { opacity: 1; } }
+.kunst-laag { opacity: 0; animation: kunst-fade 1s ease-out both; }
+.kunst-blad { opacity: 0; animation: kunst-fade 0.8s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .kunst-laag, .kunst-blad { animation: none; opacity: 1; }
+}
+
+/* --- Takwijzer desktop-home: gedeeld responsive fundament --- */
+@media (min-width: 1024px) {
+  .tw-desktop-home,
+  .tw-desktop-header {
+    --tw-desktop-gutter: clamp(2rem, 4.8vw, 6rem);
+    --tw-desktop-shell-max: 107.5rem;
+    --tw-desktop-header-height: clamp(3.875rem, calc(2.875rem + 1.7vh), 4.125rem);
+  }
+
+  .tw-desktop-home {
+    width: 100%;
+    max-width: none;
+    overflow-x: clip;
+  }
+
+  .tw-desktop-header,
+  .tw-desktop-shell {
+    width: min(
+      calc(100% - var(--tw-desktop-gutter) - var(--tw-desktop-gutter)),
+      var(--tw-desktop-shell-max)
+    );
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .tw-desktop-header {
+    position: relative;
+    z-index: 30;
+    background: transparent;
+    padding-inline: 0;
+    padding-top: clamp(0.875rem, 1.7vh, 1.125rem);
+  }
+
+  .tw-desktop-logo {
+    font-size: clamp(1.8rem, 1.8vw, 2.05rem);
+  }
+
+  .tw-desktop-nav {
+    gap: clamp(1.25rem, 2vw, 2.5rem);
+    font-size: clamp(0.8125rem, 0.8vw, 0.9rem);
+  }
+
+  .tw-desktop-header-cta {
+    margin-left: clamp(1.25rem, 2vw, 2rem);
+    padding: clamp(0.675rem, 1.25vh, 0.75rem) clamp(1.2rem, 1.4vw, 1.5rem);
+  }
+
+  .tw-desktop-hero {
+    height: clamp(22.5rem, 49.5vh, 31.25rem);
+  }
+
+  .tw-desktop-hero-section {
+    isolation: isolate;
+    overflow: visible;
+  }
+
+  .tw-hero-image-stage {
+    z-index: 0;
+    top: calc(-1 * var(--tw-desktop-header-height));
+    height: calc(100% + var(--tw-desktop-header-height));
+  }
+
+  .tw-hero-copy {
+    width: min(54%, 45rem);
+  }
+
+  .tw-hero-title {
+    font-size: clamp(2.85rem, min(4.05vw, 7vh), 4.65rem);
+  }
+
+  .tw-hero-usps {
+    gap: clamp(0.45rem, 0.75vw, 0.625rem);
+  }
+
+  .tw-desktop-routes,
+  .tw-routes-surface {
+    width: 100%;
+    max-width: none;
+  }
+
+  .tw-routes-wave {
+    height: clamp(2.5rem, 6vh, 3.625rem);
+    margin-top: max(-3rem, -5vh);
+  }
+
+  .tw-routes-shell {
+    width: min(
+      calc(100% - var(--tw-desktop-gutter) - var(--tw-desktop-gutter)),
+      clamp(56.25rem, 56vw, 73.75rem)
+    );
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .tw-route-grid {
+    column-gap: clamp(0.75rem, 1.1vw, 1.25rem);
+    row-gap: clamp(0.5rem, 1vh, 0.75rem);
+  }
+
+  .tw-route-card {
+    height: clamp(6rem, 12.5vh, 7.375rem);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .tw-desktop-home,
+  .tw-desktop-header {
+    --tw-desktop-gutter: clamp(1.75rem, 3.2vw, 2.5rem);
+  }
+
+  .tw-desktop-nav {
+    gap: clamp(1rem, 1.7vw, 1.5rem);
+  }
+
+  .tw-desktop-header-cta {
+    margin-left: 1rem;
+    padding-inline: 1.1rem;
+  }
+
+  .tw-hero-copy {
+    width: 56%;
+    max-width: 40rem;
+  }
+
+  .tw-hero-usps > span {
+    padding-inline: 0.65rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 949px) {
+  .tw-desktop-hero {
+    height: clamp(22.5rem, 48.5vh, 29.25rem);
+  }
+
+  .tw-routes-wave {
+    height: clamp(2.375rem, 5.2vh, 3rem);
+    margin-top: max(-2.5rem, -4.5vh);
+  }
+
+  .tw-route-card {
+    height: clamp(5.875rem, 12vh, 6.75rem);
+  }
+}
