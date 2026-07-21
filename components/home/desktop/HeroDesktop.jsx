@@ -17,7 +17,6 @@ export default function HeroDesktop() {
             src="/images/takwijzer-hero-zon-midden-clean-v2.png"
             alt="Houten wegwijzer met de richtingen Vrijheid, Inkomen, Groei en Impact langs een weg bij zonsopkomst"
             fill
-            priority
             quality={95}
             sizes="(min-width: 1366px) 160vw, (min-width: 1024px) 170vw, 100vw"
             style={{

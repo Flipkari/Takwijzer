@@ -14,6 +14,25 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="nl">
+      <head>
+        {/* Alleen de direct noodzakelijke lettertypevarianten vroeg laden
+            (rechtopstaand Playfair Display + Inter) — cursief Playfair
+            en cursief Inter laden zoals gebruikelijk, pas wanneer nodig. */}
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href="/fonts/playfair-display-latin-wght-normal.woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          href="/fonts/inter-latin-wght-normal.woff2"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>{children}</body>
     </html>
   );
