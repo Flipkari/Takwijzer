@@ -8,6 +8,7 @@ import Checklist from "@/components/Checklist";
 import Inhoudsopgave from "@/components/Inhoudsopgave";
 import PaginaMeta from "@/components/PaginaMeta";
 import LesNavigatie from "@/components/LesNavigatie";
+import AffiliateEcosysteemDiagram from "@/components/routes/visuals/AffiliateEcosysteemDiagram";
 import { ROUTES } from "@/lib/routes";
 
 /**
@@ -238,6 +239,8 @@ export default function AffiliateArtikel() {
             </TekstBlok>
 
             <Stappenplan stappen={STAPPEN} />
+
+            <AffiliateEcosysteemDiagram />
 
             <p className="font-body text-base md:text-lg leading-relaxed mt-8" style={{ color: COLORS.forest, opacity: 0.85 }}>
               Het bedrag dat je verdient, verschilt per bedrijf en per product. Sommige

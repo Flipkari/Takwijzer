@@ -18,7 +18,7 @@ import { FAQS } from "@/lib/faq";
 export const metadata = {
   title: "Geld verdienen vanuit huis? Ontdek welke route bij jou past",
   description:
-    "Er zijn veel manieren van online geld verdienen — jij hebt er maar één nodig. Vergelijk zes eerlijke routes en ontdek in drie vragen waar jij het beste kunt beginnen.",
+    "Er zijn veel manieren van online geld verdienen — jij hebt er maar één nodig. Vergelijk zes manieren van online geld verdienen en ontdek waar jij het beste kunt beginnen.",
   alternates: { canonical: "/" },
 };
 
@@ -45,12 +45,14 @@ export default function Home() {
       />
       <div className="w-full" style={{ backgroundColor: "#F5F2EB" }}>
         <Navigatie desktopHome />
-        <HomeTop />
-        <WaaromRichting />
-        <HoeHetWerkt />
-        <Routekiezer />
-        <FAQ />
-        <SlotCTA />
+        <main>
+          <HomeTop />
+          <WaaromRichting />
+          <HoeHetWerkt />
+          <Routekiezer />
+          <FAQ />
+          <SlotCTA />
+        </main>
         <Footer />
       </div>
     </>

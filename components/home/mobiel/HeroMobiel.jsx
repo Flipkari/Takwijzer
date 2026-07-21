@@ -17,13 +17,12 @@ export default function HeroMobiel() {
   return (
     <section className="relative w-full overflow-hidden" style={{ backgroundColor: COLORS.cream }}>
       <div className="max-w-3xl mx-auto px-6 pt-12 pb-10 text-center">
-        <motion.h1
-          {...verschijn(0)}
+        <h2
           className="font-display leading-[1.12] mb-5"
           style={{ color: COLORS.forest, fontSize: "clamp(1.85rem, 8vw, 2.4rem)" }}
         >
           {HERO.h1Voor} <em style={{ fontStyle: "italic" }}>{HERO.h1Accent}</em> {HERO.h1Na}
-        </motion.h1>
+        </h2>
 
         <motion.p
           {...verschijn(0.15)}

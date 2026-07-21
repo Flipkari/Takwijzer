@@ -14,7 +14,7 @@ export default function HeroDesktop() {
           className="tw-hero-image-stage absolute inset-x-0 overflow-hidden"
         >
           <Image
-            src="/images/takwijzer-hero-ultrawide.png"
+            src="/images/takwijzer-hero-zon-midden-clean-v2.png"
             alt="Houten wegwijzer met de richtingen Vrijheid, Inkomen, Groei en Impact langs een weg bij zonsopkomst"
             fill
             priority
@@ -55,33 +55,28 @@ export default function HeroDesktop() {
           <div className="tw-hero-copy pb-3 pt-2 text-left">
             <h1
               className="tw-hero-title font-display tracking-[-0.025em]"
+              aria-label="Geld verdienen vanuit huis ontdek welke route bij jou past"
               style={{
                 color: COLORS.forest,
-                lineHeight: 0.98,
+                lineHeight: 1.1,
               }}
             >
-              <span className="block">{HERO.h1Voor}</span>
-              <span
-                className="my-1.5 inline-block rounded-[16px] px-3.5 pb-1.5 pt-0.5 italic"
-                style={{
-                  background: "linear-gradient(90deg, #F7DDA7 0%, #F4D394 100%)",
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {HERO.h1Accent}
-              </span>
-              <span className="block">{HERO.h1Na}</span>
+              <span className="block whitespace-nowrap" style={{ marginBottom: "0.18em" }}>
+                {HERO_DESKTOP.h1Voor}{" "}{HERO_DESKTOP.h1Accent}
+              </span>{" "}
+              <span className="block">{HERO_DESKTOP.h1Midden}</span>{" "}
+              <span className="block">{HERO_DESKTOP.h1Na}</span>
             </h1>
 
             <p
-              className="mt-3 max-w-[590px] font-body"
-              style={{ color: COLORS.forest, fontSize: "clamp(14px, 1.65vh, 16px)", lineHeight: 1.35 }}
+              className="mt-[1.2rem] max-w-[590px] font-body"
+              style={{ color: COLORS.forest, fontSize: "clamp(14px, 1.65vh, 16px)", lineHeight: 1.5 }}
             >
-              Er zijn veel wegen, maar jij hebt er maar één nodig.<br />
-              Ontdek welke richting bij jou past en begin stap voor stap.
+              <span className="block">Er zijn veel wegen, maar jij hebt er maar één nodig.</span>
+              <span className="block" style={{ marginTop: "0.28rem" }}>Ontdek welke richting bij jou past en begin stap voor stap.</span>
             </p>
 
-            <div className="mt-3.5">
+            <div className="mt-[1.15rem]">
               <a
                 href={HERO.ctaHref}
                 className="inline-flex items-center gap-4 rounded-full px-7 py-3 font-body text-base font-medium transition-transform hover:scale-[1.02]"
@@ -92,7 +87,7 @@ export default function HeroDesktop() {
               </a>
             </div>
 
-            <div className="tw-hero-usps mt-3 flex items-center gap-2.5" style={{ flexWrap: "nowrap" }}>
+            <div className="tw-hero-usps mt-[0.9rem] flex items-center gap-2.5" style={{ flexWrap: "nowrap" }}>
               {HERO_DESKTOP.usps.map((tekst, i) => {
                 const Icoon = USP_ICONEN[i];
                 return (

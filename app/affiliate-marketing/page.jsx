@@ -9,7 +9,7 @@ import AffiliateArtikel from "@/components/routes/AffiliateArtikel";
  */
 
 export const metadata = {
-  title: "Wat is affiliate marketing? Eerlijke gids voor beginners",
+  title: "Affiliate marketing uitgelegd: hoe het werkt voor beginners",
   description:
     "Affiliate marketing rustig uitgelegd: hoe het werkt, welke soorten commissies er bestaan en hoe je affiliateprogramma's kiest waar je zelf achter staat.",
   alternates: { canonical: "/affiliate-marketing" },
@@ -19,7 +19,9 @@ export default function AffiliateMarketingPagina() {
   return (
     <div className="w-full">
       <Navigatie />
-      <AffiliateArtikel />
+      <main>
+        <AffiliateArtikel />
+      </main>
       <Footer />
     </div>
   );

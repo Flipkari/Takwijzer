@@ -56,7 +56,7 @@ export default function FAQ() {
             className="font-display leading-tight mb-10"
             style={{ color: COLORS.forest, fontSize: "clamp(1.75rem, 3vw, 2.5rem)" }}
           >
-            Eerlijke antwoorden op de vragen die iedereen heeft
+            De vragen die iedereen heeft
           </h2>
         </motion.div>
         <div>

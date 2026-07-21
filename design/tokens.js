@@ -32,13 +32,11 @@ export const TINTS = {
   forest15: "rgba(26,46,26,0.15)",
 };
 
-// Typografie: Playfair Display voor koppen, Inter voor lopende tekst.
-// In het echte Next.js-project laden we deze via next/font (sneller),
-// maar de klassen .font-display en .font-body blijven overal gelijk.
+// Typografie: de lokale WOFF2-bestanden worden centraal in globals.css geladen.
+// Deze klassennamen blijven beschikbaar voor losse prototypes die tokens gebruiken.
 export const FONT_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-  .font-display { font-family: 'Playfair Display', serif; }
-  .font-body { font-family: 'Inter', sans-serif; }
+  .font-display { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+  .font-body { font-family: 'Inter', Arial, Helvetica, sans-serif; }
 `;
 
 // Vaste maatvoering — zodat elke kaart en elk blok dezelfde "handtekening" heeft.
