@@ -21,7 +21,7 @@ export default function HeroMobiel() {
           className="font-display leading-[1.12] mb-5"
           style={{ color: COLORS.forest, fontSize: "clamp(1.85rem, 8vw, 2.4rem)" }}
         >
-          {HERO.h1Voor} <em style={{ fontStyle: "italic", whiteSpace: "nowrap" }}>{HERO.h1Accent}</em> {HERO.h1Na}
+          {HERO.h1Voor} <span style={{ whiteSpace: "nowrap" }}>{HERO.h1Accent}</span> {HERO.h1Na}
         </h1>
 
         <motion.p
