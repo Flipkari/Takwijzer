@@ -27,7 +27,7 @@ export default function Navigatie({ desktopHome = false }) {
 
   return (
     <div
-      className={`relative mx-auto flex items-center justify-between px-6 pt-8 md:px-10 lg:pt-4 ${
+      className={`relative mx-auto flex items-center justify-between px-6 pt-[26px] md:px-10 lg:pt-4 ${
         desktopHome ? "tw-desktop-header" : "max-w-6xl"
       }`}
       style={{ isolation: "isolate" }}

@@ -37,7 +37,7 @@ export default function LogoTakwijzer({
         className={`block w-auto max-w-[190px] object-contain ${
           symbolOnly
             ? "h-[36px] md:h-[40px] lg:h-[48px]"
-            : "h-[36px] md:h-[40px] lg:h-[50px] lg:max-w-[240px]"
+            : "h-[32px] md:h-[40px] lg:h-[50px] lg:max-w-[240px]"
         } ${imageClassName}`}
       />
     </span>
