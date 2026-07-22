@@ -54,7 +54,7 @@ export default function HeroDesktop() {
           <div className="tw-hero-copy pb-3 pt-2 text-left">
             <h1
               className="tw-hero-title font-display tracking-[-0.025em]"
-              aria-label="Geld verdienen vanuit huis ontdek welke route bij jou past"
+              aria-label="Geld verdienen vanuit huis: ontdek welke route bij jou past"
               style={{
                 color: COLORS.forest,
                 lineHeight: 1.1,
