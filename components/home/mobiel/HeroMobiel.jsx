@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { COLORS } from "@/design/tokens";
 import { HERO } from "@/lib/homeContent";
-import { USP_ICONEN } from "@/components/home/MiniIconen";
 
 export default function HeroMobiel() {
   const rustig = useReducedMotion();
@@ -16,7 +15,7 @@ export default function HeroMobiel() {
 
   return (
     <section className="relative w-full overflow-hidden" style={{ backgroundColor: COLORS.cream }}>
-      <div className="max-w-3xl mx-auto px-6 pt-12 pb-10 text-center">
+      <div className="max-w-3xl mx-auto px-6 pt-12 pb-6 text-center">
         <h1
           className="font-display leading-[1.12] mb-5"
           style={{ color: COLORS.forest, fontSize: "clamp(1.85rem, 8vw, 2.4rem)" }}
@@ -31,32 +30,6 @@ export default function HeroMobiel() {
         >
           {HERO.sub}
         </motion.p>
-
-        <motion.div {...verschijn(0.3)}>
-          <a
-            href={HERO.ctaHref}
-            className="font-body font-medium px-8 py-4 rounded-xl inline-block transition-transform active:scale-[0.98]"
-            style={{ backgroundColor: COLORS.forest, color: COLORS.cream }}
-          >
-            {HERO.ctaLabel}
-          </a>
-        </motion.div>
-
-        <motion.div
-          {...verschijn(0.45)}
-          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mt-7 font-body text-[13px]"
-          style={{ color: COLORS.forest, opacity: 0.6 }}
-        >
-          {HERO.usps.map((tekst, i) => {
-            const Icoon = USP_ICONEN[i];
-            return (
-              <span key={tekst} className="inline-flex items-center gap-2">
-                {i > 0 && <span className="w-1 h-1 rounded-full -ml-2 mr-1" style={{ backgroundColor: COLORS.sage }} />}
-                <Icoon /> {tekst}
-              </span>
-            );
-          })}
-        </motion.div>
       </div>
     </section>
   );
