@@ -6,11 +6,15 @@ import { ROUTES } from "@/lib/routes";
 import { ROUTES_INTRO } from "@/lib/homeContent";
 import { RouteIcoon } from "@/components/RouteIconen";
 
-/* Mobiele golf: enkel de organische overgang, geen decoratie. */
+/* Mobiele golf (Concept A: zachte enkele golf) — enkel de organische overgang, geen
+   decoratie, geen lijn. Transparante achtergrond en een negatieve marge laten de golf
+   over het onderste stuk van de hero-foto vallen, zodat de foto zichtbaar doorloopt
+   tot onder de golfvorm zelf — geen losse crème- of vlakke kleurstrook, puur het
+   kleurcontrast tussen foto en de vlakke groene vulling geeft de golf vorm. */
 function GolfMobiel() {
   return (
-    <div aria-hidden="true" style={{ backgroundColor: COLORS.cream }}>
-      <svg viewBox="0 0 390 112" preserveAspectRatio="none" className="w-full h-24 block">
+    <div aria-hidden="true" style={{ marginTop: "-70px" }}>
+      <svg viewBox="0 0 390 112" preserveAspectRatio="none" className="w-full h-16 block">
         <path d="M0 112 V64 C55 96 125 16 200 40 C275 64 335 22 390 54 V112 Z" fill={COLORS.forest} />
       </svg>
     </div>
