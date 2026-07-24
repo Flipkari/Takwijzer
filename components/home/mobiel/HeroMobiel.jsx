@@ -78,21 +78,31 @@ export default function HeroMobiel() {
         </p>
       </div>
 
-      {/* Landschap-achtergrond: alleen onderin de hero, blendt vanuit crème. */}
-      <div aria-hidden="true" className="relative w-full mt-6" style={{ height: "230px" }}>
+      {/* Landschap-achtergrond: getrokken hoger de hero in zodat lucht/zon al achter de intro
+          zichtbaar worden. Hoogte compenseert de negatieve marge zodat de groene overgang
+          onderin exact op zijn plek blijft. */}
+      <div
+        aria-hidden="true"
+        className="relative w-full"
+        style={{
+          "--hero-img-pull": "clamp(65px, 22vw, 95px)",
+          marginTop: "calc(-1 * var(--hero-img-pull))",
+          height: "calc(254px + var(--hero-img-pull))",
+        }}
+      >
         <div
           className="absolute inset-0"
           style={{
             backgroundImage: "url(/images/takwijzer-hero-mobile.webp)",
             backgroundSize: "cover",
-            backgroundPosition: "center 55%",
+            backgroundPosition: "center 42%",
             backgroundRepeat: "no-repeat",
           }}
         />
         <div
           className="absolute inset-x-0 top-0"
           style={{
-            height: "64px",
+            height: "clamp(90px, 30vw, 140px)",
             background: `linear-gradient(to bottom, ${COLORS.cream} 0%, rgba(245,242,235,0) 100%)`,
           }}
         />
